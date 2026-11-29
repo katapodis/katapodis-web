@@ -238,7 +238,7 @@ a:hover { color: var(--accent); }
 .about-me__head { margin-bottom: 52px; }
 .about-me__head h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); text-transform: uppercase; margin: 0; }
 .about-me__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 72px; align-items: start; }
-.about-me__photo img { width: 100%; object-fit: cover; aspect-ratio: 4 / 5; object-position: 50% 28%; }
+.about-me__photo img { width: 100%; height: auto; object-fit: cover; aspect-ratio: 4 / 5; object-position: 50% 28%; }
 .about-me__lead { font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 700; color: var(--ink); line-height: 1.22; letter-spacing: -.01em; margin: 0 0 24px; }
 .about-me__body p { font-size: 1.06rem; line-height: 1.8; color: var(--ink-2); margin: 0 0 20px; }
 .about-me__body p:last-child { margin-bottom: 0; }

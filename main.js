@@ -63,7 +63,6 @@
 
     if (!prerendered) items.forEach(function (it, i) {
       var date = it.datePrecision === 'year' ? it.publishedAt.slice(0, 4) : it.dateLabel;
-      var eager = i < 6; // první 6 karet bez lazy
       var card = document.createElement('a');
       card.className = 'mcard';
       card.setAttribute('data-type', it.type);
@@ -73,7 +72,7 @@
       card.innerHTML =
         '<div class="mcard__media">' +
           '<img src="' + esc(it.image) + '" alt="' + esc(it.title) + '" width="800" height="450" ' +
-            'loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async" />' +
+            'loading="lazy" decoding="async" />' +
         '</div>' +
         '<div class="mcard__body">' +
           '<div class="mcard__meta">' +

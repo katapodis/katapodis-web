@@ -106,13 +106,12 @@ def media_cards(items):
     out = []
     for i, it in enumerate(items):
         date = it['publishedAt'][:4] if it.get('datePrecision') == 'year' else it['dateLabel']
-        loading = 'eager' if i < 6 else 'lazy'
         out.append(
             f'{pad}<a class="mcard" data-type="{esc(it["type"])}" href="{esc(it["url"])}"'
             f' target="_blank" rel="noopener noreferrer">\n'
             f'{pad}  <div class="mcard__media">\n'
             f'{pad}    <img src="{esc(it["image"])}" alt="{esc(it["title"])}" width="800" height="450"'
-            f' loading="{loading}" decoding="async" />\n'
+            f' loading="lazy" decoding="async" />\n'
             f'{pad}  </div>\n'
             f'{pad}  <div class="mcard__body">\n'
             f'{pad}    <div class="mcard__meta">\n'
@@ -156,7 +155,7 @@ def gallery_tiles(photos, alt_prefix):
         label = 'Zobrazit celou galerii' if is_more else f'Zvětšit fotku {idx + 1}'
         rows = [f'{pad}<button type="button" class="{cls}" aria-label="{label}">',
                 f'{pad}  <img src="{esc(photos[idx]["t"])}" alt="{esc(alt_prefix)} {idx + 1}"'
-                f' loading="lazy" decoding="async" />']
+                f' width="500" height="500" loading="lazy" decoding="async" />']
         if is_more:
             rows.append(f'{pad}  <span class="photogrid__more-label">'
                         f'+{len(photos) - (PREVIEW_TILES - 1)}</span>')
